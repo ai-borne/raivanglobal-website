@@ -6,24 +6,14 @@ export default function Firm() {
   return (
     <section id="firm" className="firm" aria-labelledby="firm-heading">
       <div className="shell firm-grid">
-        <Reveal className="firm-images">
+        <Reveal as="figure" className="firm-image">
           <img
-            className="firm-main"
-            src={images.planning.src}
-            srcSet={`${images.planning.small} 800w, ${images.planning.src} 1254w`}
-            sizes="(max-width: 1023px) 100vw, 44vw"
-            alt="A hand resting on an architectural floor plan"
-            width={1254}
-            height={1254}
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            className="firm-detail"
-            src={images.shoulder.small}
-            alt="A Special Forces shoulder title"
-            width={images.shoulder.width}
-            height={images.shoulder.height}
+            src={images.heritage.src}
+            srcSet={`${images.heritage.small} 800w, ${images.heritage.src} ${images.heritage.width}w`}
+            sizes="(max-width: 1023px) 100vw, 46vw"
+            alt="A folded shirt with a Special Forces shoulder title, resting on an architectural floor plan beside a pencil"
+            width={images.heritage.width}
+            height={images.heritage.height}
             loading="lazy"
             decoding="async"
           />

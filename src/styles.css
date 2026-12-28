@@ -799,23 +799,8 @@ h4 {
   gap: clamp(40px, 5vw, 88px);
   align-items: center;
 }
-.firm-images { position: relative; padding-bottom: 72px; }
-.firm-images img { display: block; object-fit: cover; }
-.firm-main { width: 100%; aspect-ratio: 1; filter: brightness(0.82) saturate(0.75); }
-/* Heritage as a detail, not the subject. */
-.firm-detail {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 30%;
-  height: auto;
-  aspect-ratio: 1;
-  object-position: 60% 32%;
-  border: 8px solid var(--ink);
-  box-sizing: content-box;
-  border-right: 0;
-  border-bottom: 0;
-}
+.firm-image { margin: 0; }
+.firm-image img { display: block; width: 100%; height: auto; }
 .firm-text {
   display: flex;
   flex-direction: column;

@@ -195,3 +195,5 @@ The client asked for no "illustrative" labels on the page. The night and the sam
 ### V4.15: how we work with you
 
 The year chart is gone. All three models open with the same assessment, so the section now says that once, as three moments the client will live through, then offers one choice: we return once, we stay for the year, we stay every day. Model names sit under the plain phrase. The "Right for you if" lines are new and need partner approval.
+
+Firm: one client-supplied photograph (`firm-heritage.webp`) replaces the planning hand and the shoulder detail.
