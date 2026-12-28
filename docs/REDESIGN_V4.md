@@ -164,7 +164,7 @@ Before launch: partners approve the wording, then it joins BRIEF.md under the co
 
 The deck-derived sections (V4.12) repeated one layout: heading, intro, numbered grid. They are now one argument, and each section has its own form.
 
-1. Night (`Night.tsx`): a scroll-driven clock over one house. The camera and alarm work, the response does not, a light comes on. An illustrative scenario, labelled as such.
+1. Night (`Night.tsx`): a scroll-driven clock over one house. The camera and alarm work, the response does not, a light comes on.
 2. Independence: the only paper-coloured page. Everyone answers for a part; no one for the whole.
 3. Clients: each photograph holds beside five questions. Replaces the Situations tabs and the advisory dialogs.
 4. Verify: what you can see, against what is verified.
@@ -188,4 +188,6 @@ Until these are set the form tells the visitor that it did not send.
 
 ### V4.14: the night, with its causes
 
-Each moment now shows what happened and then why: a gap that existed long before the night (screens unwatched, alarm ignored, call list out of date, family never rehearsed). The scene then turns: RAIVAN runs the same night first, in a controlled exercise, and the four gaps close as the grounds light up. No claim is made about the outcome of a real incident.
+Each moment now shows what happened and then why: a gap that existed long before the night (screens unwatched, alarm ignored, a guard whose orders end with one call, family never rehearsed). The scene then turns: RAIVAN runs the same night first, in a controlled exercise, and the four gaps close as the grounds light up. No claim is made about the outcome of a real incident.
+
+The client asked for no "illustrative" labels on the page. The night and the sample finding remain invented: never replace them with real client material.

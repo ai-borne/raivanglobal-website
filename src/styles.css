@@ -1136,7 +1136,6 @@ h3 {
   text-wrap: balance;
 }
 .night-close { margin-top: 28px; max-width: 28rem; font-size: 1.0625rem; color: #bdbab2; }
-.night-note { margin-top: 20px; font-size: 0.75rem; color: var(--quiet); }
 .night-rail { display: none; }
 
 .night.is-live .night-scroll { height: 560vh; }
@@ -1144,7 +1143,7 @@ h3 {
 .night.is-live .night-copy {
   height: 100%;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   padding-block: 116px 32px;
 }
 .night.is-live .night-scene { display: grid; align-items: center; }

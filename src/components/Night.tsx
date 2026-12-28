@@ -98,7 +98,6 @@ export default function Night() {
                 </li>
               ))}
             </ul>
-            <p className="night-note">{c.note}</p>
           </div>
         </div>
       </div>

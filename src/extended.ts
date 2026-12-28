@@ -11,14 +11,13 @@ export const night = {
   steps: [
     { time: "02:14", event: "The camera records a man at the garden wall.", why: "No one watches the screens after midnight.", part: "Screens", gap: "Unwatched", after: "Watched live" },
     { time: "02:16", event: "The alarm sounds. The guard switches it off.", why: "It has rung falsely for months. He has stopped believing it.", part: "Alarm", gap: "Ignored", after: "Trusted" },
-    { time: "02:19", event: "He sees the man, and calls his supervisor. No one answers.", why: "The number on his list changed in March.", part: "Call for help", gap: "Unanswered", after: "Answered" },
+    { time: "02:19", event: "He sees the man and calls his supervisor. No response.", why: "His orders end with that call. No one ever told him what to do next.", part: "Guard", gap: "On his own", after: "Ready to act" },
     { time: "02:24", event: "Your family is awake. They do not know where to go.", why: "There is a safe room. No one has ever practised reaching it.", part: "Family", gap: "Unprepared", after: "Rehearsed" },
   ],
   end: "The equipment worked. The security did not.",
   endNote: "Four small gaps. Every one was there the day before, and no one had checked.",
   turn: "RAIVAN runs this night before it happens.",
   turnNote: "In a controlled exercise, with your own people and systems. We find each gap, see that it is fixed, then run the night again.",
-  note: "An illustrative scenario.",
 } as const;
 
 export const independence = {
@@ -102,7 +101,7 @@ export const sheet = {
     { label: "Retested", value: "Exercise repeated at night. Detected, and answered in time.", from: 2 },
   ],
   status: ["Open", "Assigned", "Closed"],
-  note: "Illustrative extract, not a client report.",
+  note: "How a finding reads in your report.",
 } as const;
 
 export const engage = {
