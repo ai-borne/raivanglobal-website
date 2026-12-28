@@ -1,4 +1,4 @@
-import { copy } from "../content";
+import { copy, legalName } from "../content";
 import type { OpenDialog } from "../content";
 import { Brand } from "./UI";
 
@@ -19,7 +19,7 @@ export default function Footer({ openDialog }: { openDialog: OpenDialog }) {
         </div>
         <div className="footer-bottom">
           <p>{copy.footer}</p>
-          <p>© {new Date().getFullYear()} RAIVAN Global</p>
+          <p>© {new Date().getFullYear()} {legalName}</p>
         </div>
       </div>
     </footer>

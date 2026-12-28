@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { XIcon } from "@phosphor-icons/react";
-import { stages } from "../content";
+import { legalName, stages } from "../content";
 import { depth } from "../extended";
 import type { DialogKind } from "../content";
 import { Wordmark } from "./UI";
@@ -113,6 +113,7 @@ export default function DetailDialog({
             )}
             {kind === "privacy" && (
               <>
+                <p>This website is operated by {legalName}.</p>
                 <p>
                   We do not publish client identities or details of their
                   security arrangements.

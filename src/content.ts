@@ -100,5 +100,6 @@ export const stages = [
     description: "Verify effectiveness and review improvements.",
   },
 ] as const;
+export const legalName = "RAIVAN SECURITY CONSULTANCY SERVICES LLP";
 export type DialogKind = "methodology" | "privacy";
 export type OpenDialog = (kind: DialogKind) => void;
