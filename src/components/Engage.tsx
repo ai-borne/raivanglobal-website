@@ -1,34 +1,8 @@
+import { images } from "../content";
 import { engage as c } from "../extended";
 import { Reveal } from "./UI";
 
-// Each model drawn over one year. Positions are months from the start.
-const at = (month: number) => ({ left: `${(month / 12) * 100}%` });
-
-function Assessment() {
-  return (
-    <span className="yr-block" style={{ left: 0, width: `${(1.1 / 12) * 100}%` }}>
-      <em>Assessment</em>
-    </span>
-  );
-}
-
-const lines = [
-  <>
-    <Assessment />
-    <span className="yr-point" style={at(4.1)}><em>Follow-up review</em></span>
-  </>,
-  <>
-    <Assessment />
-    <span className="yr-thread" style={at(1.1)} />
-    <span className="yr-point" style={at(6)}><em>Re-audit</em></span>
-    <span className="yr-point is-end" style={at(12)}><em>Re-audit</em></span>
-  </>,
-  <>
-    <Assessment />
-    <span className="yr-solid" style={at(1.1)}><em>Day-to-day oversight</em></span>
-  </>,
-];
-
+/** One shared start, told as the client will live it, then one choice. */
 export default function Engage() {
   return (
     <section id="engage" className="engage" aria-labelledby="engage-heading">
@@ -37,25 +11,47 @@ export default function Engage() {
         <p className="lede">{c.body}</p>
       </Reveal>
       <div className="shell">
-        <ol className="models">
-          {c.models.map((m, i) => (
-            <Reveal as="li" key={m.name}>
-              <h3>{m.name}</h3>
-              <div className="model-text">
-                <p>{m.text}</p>
-                <p>{m.detail}</p>
-              </div>
-              <div className="year" aria-hidden="true">
-                {lines[i]}
-              </div>
-            </Reveal>
+        <Reveal className="engage-start">
+          <div className="engage-photo">
+            <img
+              src={images.site.src}
+              srcSet={`${images.site.small} 800w, ${images.site.src} 2000w`}
+              sizes="(max-width: 1023px) 100vw, 60vw"
+              alt="A hand tracing a route across a building plan in a shaft of light"
+              width={2000}
+              height={1333}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="engage-steps">
+            <h3>{c.start.title}</h3>
+            <ol>
+              {c.start.steps.map((s) => (
+                <li key={s.name}>
+                  <span className="engage-when">{s.when}</span>
+                  <span className="engage-name">{s.name}</span>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+
+        <h3 className="engage-choice">{c.choice}</h3>
+        <ul className="models">
+          {c.models.map((m) => (
+            <li key={m.name}>
+              <h4 className="model-plain">{m.plain}</h4>
+              <p className="model-name">{m.name}</p>
+              <p className="model-text">{m.text}</p>
+              <p className="model-suits">
+                <span>{c.suitsLabel}</span>
+                {m.suits}
+              </p>
+            </li>
           ))}
-        </ol>
-        <div className="year-scale" aria-hidden="true">
-          <span>Start</span>
-          <span>6 months</span>
-          <span>12 months</span>
-        </div>
+        </ul>
         <p className="section-note">{c.note}</p>
       </div>
     </section>

@@ -7,6 +7,8 @@ import shoulder from "../assets/firm-shoulder.jpg";
 import shoulderSmall from "../assets/firm-shoulder-small.jpg";
 import planning from "../assets/raivan-planning-v5.jpg";
 import planningSmall from "../assets/raivan-planning-v5-small.jpg";
+import site from "../assets/planning-light.jpg";
+import siteSmall from "../assets/planning-light-small.jpg";
 import nightDark from "../assets/night-dark.webp";
 import nightDarkSmall from "../assets/night-dark-small.webp";
 import nightLit from "../assets/night-lit.webp";
@@ -68,6 +70,7 @@ export const copy = {
 export const images = {
   private: privateImage,
   enterprise: enterpriseImage,
+  site: { src: site, small: siteSmall },
   planning: { src: planning, small: planningSmall },
   // One house at night, dark, with one light on, and with the grounds lit (graded from raivan-architecture-v5).
   nightDark: { src: nightDark, small: nightDarkSmall },

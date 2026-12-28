@@ -104,26 +104,41 @@ export const sheet = {
   note: "How a finding reads in your report.",
 } as const;
 
+// Every engagement opens the same way; the three models differ only in what
+// follows. Said in that order, there is one choice to understand, not three products.
 export const engage = {
-  title: "Three ways to work with RAIVAN.",
-  body: "Choose the level of involvement that suits your existing arrangements.",
+  title: "How we work with you.",
+  body: "Every engagement starts with the same assessment. How closely we stay afterwards is your choice.",
+  start: {
+    title: "First, we assess what you have.",
+    steps: [
+      { when: "To begin", name: "We talk privately", text: "You tell us what you protect and what concerns you. We agree what we will examine." },
+      { when: "3 to 4 days", name: "We are on site, day and night", text: "We walk the property, speak to your teams and test how they respond. A plant or warehouse takes 6 to 10 days." },
+      { when: "In 4 to 5 weeks", name: "You receive the report", text: "What works, what does not, and a plan to put it right. We brief you on it directly. Larger sites take 7 to 10 weeks." },
+    ],
+  },
+  choice: "Then you choose how closely we stay.",
   models: [
     {
+      plain: "We return once.",
       name: "Strategic assessment",
-      text: "An independent assessment, a security plan and a follow-up review about 90 days after the report.",
-      detail: "Typically 3 to 4 days on site for a family residence, 6 to 10 for a plant or warehouse.",
+      text: "About 90 days after the report, we come back and retest what was fixed. After that, your team carries on without us.",
+      suits: "You have a capable team and want an outside view of it.",
     },
     {
+      plain: "We stay for the year.",
       name: "Security partnership",
-      text: "The assessment, then a named Lead Auditor through the year and an independent re-audit every six months.",
-      detail: "Includes 24/7 telephone access to a named senior RAIVAN leader for critical incidents.",
+      text: "One named Lead Auditor follows your progress each month, with an independent re-audit every six months. In a critical incident, a senior RAIVAN leader is on the phone, 24/7.",
+      suits: "Your life or business keeps changing: new homes, travel, new staff.",
     },
     {
+      plain: "We stay every day.",
       name: "Dedicated oversight",
-      text: "The assessment, then a RAIVAN executive overseeing your providers day to day, independent of them.",
-      detail: "Backed by senior review.",
+      text: "A RAIVAN executive oversees your guards, vendors and staff on your behalf, day to day. They answer to you, not to the providers.",
+      suits: "You have many providers and no one person in charge of them all.",
     },
   ],
+  suitsLabel: "Right for you if",
   note: "Timing is indicative. Scope and fees are agreed confidentially.",
 } as const;
 

@@ -191,3 +191,7 @@ Until these are set the form tells the visitor that it did not send.
 Each moment now shows what happened and then why: a gap that existed long before the night (screens unwatched, alarm ignored, a guard whose orders end with one call, family never rehearsed). The scene then turns: RAIVAN runs the same night first, in a controlled exercise, and the four gaps close as the grounds light up. No claim is made about the outcome of a real incident.
 
 The client asked for no "illustrative" labels on the page. The night and the sample finding remain invented: never replace them with real client material.
+
+### V4.15: how we work with you
+
+The year chart is gone. All three models open with the same assessment, so the section now says that once, as three moments the client will live through, then offers one choice: we return once, we stay for the year, we stay every day. Model names sit under the plain phrase. The "Right for you if" lines are new and need partner approval.
