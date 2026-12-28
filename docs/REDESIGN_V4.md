@@ -185,3 +185,7 @@ Counts settled by the client: 4,181 checks and 184 subcategories. BRIEF.md and t
 - `ENQUIRY_FROM`: for example `RAIVAN website <enquiries@your-domain>`, after verifying the domain in Resend. Without it only the Resend account owner's address can receive.
 
 Until these are set the form tells the visitor that it did not send.
+
+### V4.14: the night, with its causes
+
+Each moment now shows what happened and then why: a gap that existed long before the night (screens unwatched, alarm ignored, call list out of date, family never rehearsed). The scene then turns: RAIVAN runs the same night first, in a controlled exercise, and the four gaps close as the grounds light up. No claim is made about the outcome of a real incident.

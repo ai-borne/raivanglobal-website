@@ -11,6 +11,8 @@ import nightDark from "../assets/night-dark.webp";
 import nightDarkSmall from "../assets/night-dark-small.webp";
 import nightLit from "../assets/night-lit.webp";
 import nightLitSmall from "../assets/night-lit-small.webp";
+import nightReady from "../assets/night-ready.webp";
+import nightReadySmall from "../assets/night-ready-small.webp";
 import privateImage from "../assets/private.webp";
 import enterpriseImage from "../assets/enterprise.webp";
 
@@ -67,9 +69,10 @@ export const images = {
   private: privateImage,
   enterprise: enterpriseImage,
   planning: { src: planning, small: planningSmall },
-  // One house at night, before and after a light comes on (graded from raivan-architecture-v5).
+  // One house at night, dark, with one light on, and with the grounds lit (graded from raivan-architecture-v5).
   nightDark: { src: nightDark, small: nightDarkSmall },
   nightLit: { src: nightLit, small: nightLitSmall },
+  nightReady: { src: nightReady, small: nightReadySmall },
   shoulder: { src: shoulder, small: shoulderSmall, width: 1122, height: 1402 },
 } as const;
 

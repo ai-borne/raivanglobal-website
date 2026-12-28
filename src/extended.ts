@@ -4,16 +4,20 @@
 // client receives. DRAFT: pending partner approval. Once approved, add these
 // passages to BRIEF.md so `npm run check:copy` protects them too.
 
+// Each moment has its event, then the reason it went wrong: a small gap that was
+// there long before the night. `after` is the same part once it has been tested.
 export const night = {
   title: "2 a.m. Everything you installed is working.",
   steps: [
-    { time: "02:14", event: "The camera records a man at the garden wall.", part: "Camera", verdict: "Worked", held: true },
-    { time: "02:15", event: "The alarm sounds at the gate.", part: "Alarm", verdict: "Worked", held: true },
-    { time: "02:17", event: "The guard calls his supervisor. No one answers.", part: "Response", verdict: "Never rehearsed", held: false },
-    { time: "02:21", event: "Your family is awake. No one has told them where to go.", part: "Family", verdict: "Never prepared", held: false },
+    { time: "02:14", event: "The camera records a man at the garden wall.", why: "No one watches the screens after midnight.", part: "Screens", gap: "Unwatched", after: "Watched live" },
+    { time: "02:16", event: "The alarm sounds. The guard switches it off.", why: "It has rung falsely for months. He has stopped believing it.", part: "Alarm", gap: "Ignored", after: "Trusted" },
+    { time: "02:19", event: "He sees the man, and calls his supervisor. No one answers.", why: "The number on his list changed in March.", part: "Call for help", gap: "Unanswered", after: "Answered" },
+    { time: "02:24", event: "Your family is awake. They do not know where to go.", why: "There is a safe room. No one has ever practised reaching it.", part: "Family", gap: "Unprepared", after: "Rehearsed" },
   ],
-  end: "Every device did its job. The security still failed.",
-  close: "Detecting a threat is not the same as preventing harm. We find that gap first, in a controlled exercise.",
+  end: "The equipment worked. The security did not.",
+  endNote: "Four small gaps. Every one was there the day before, and no one had checked.",
+  turn: "RAIVAN runs this night before it happens.",
+  turnNote: "In a controlled exercise, with your own people and systems. We find each gap, see that it is fixed, then run the night again.",
   note: "An illustrative scenario.",
 } as const;
 

@@ -1088,8 +1088,9 @@ h3 {
   object-fit: cover;
   object-position: 60% 55%;
 }
-.night-image .night-lit { opacity: 0; transition: opacity 0.5s linear; }
-.night-image.is-lit .night-lit { opacity: 1; }
+.night-image .night-lit, .night-image .night-ready { opacity: 0; transition: opacity 0.5s linear; }
+.night-image .night-ready { transition: opacity 1.6s var(--ease); }
+.night-image.is-lit .night-lit, .night-image.is-ready .night-ready { opacity: 1; }
 .night-image::after {
   content: "";
   position: absolute;
@@ -1122,7 +1123,7 @@ h3 {
   color: var(--bright);
   text-wrap: balance;
 }
-.night-verdict { margin-top: 8px; }
+.night-why { margin-top: 14px; max-width: 26em; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.45; color: #dc8d9f; text-wrap: balance; }
 .night-end { margin-top: 48px; }
 .night-end-line {
   max-width: 13em;
@@ -1138,7 +1139,7 @@ h3 {
 .night-note { margin-top: 20px; font-size: 0.75rem; color: var(--quiet); }
 .night-rail { display: none; }
 
-.night.is-live .night-scroll { height: 420vh; }
+.night.is-live .night-scroll { height: 560vh; }
 .night.is-live .night-stage { position: sticky; top: 0; height: 100svh; }
 .night.is-live .night-copy {
   height: 100%;
@@ -1160,14 +1161,16 @@ h3 {
   transition-delay: 0.18s;
 }
 .night.is-live .night-time { font-size: clamp(5.5rem, 14vw, 13rem); margin-left: -0.05em; }
-.night.is-live .night-verdict {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
-}
+.night.is-live .night-why { opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--ease), transform 0.6s var(--ease); }
+.night.is-live .night-why.is-on { opacity: 1; transform: none; }
+/* Once the night is told, the closing lines take the headline's place. */
+.night.is-live h2 { transition: opacity 0.4s var(--ease); }
+.night.is-told h2 { opacity: 0; }
 .night.is-live .night-rail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  max-width: 820px;
+  max-width: 860px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1181,22 +1184,27 @@ h3 {
   font-size: 0.8125rem;
   color: var(--quiet);
 }
-.night-rail li::before {
+.night-rail li::before, .night-rail li::after {
   content: "";
   position: absolute;
   top: -1px; left: 0; right: 0;
-  height: 1px;
-  background: var(--paper);
+  height: 2px;
+  background: var(--maroon-line);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.7s var(--ease);
 }
-.night-rail li.is-failed::before { background: var(--maroon-line); height: 2px; }
-.night-rail b { font-weight: 400; font-size: 0.9375rem; color: var(--bright); opacity: 0; transition: opacity 0.4s 0.25s; }
-.night-rail .is-reached::before { transform: none; }
+.night-rail li::after { background: var(--paper); }
+.night-rail b { grid-area: 2 / 1; font-weight: 400; font-size: 0.9375rem; opacity: 0; transition: opacity 0.4s; }
+.night-rail .rail-gap { color: #dc8d9f; }
+.night-rail .rail-after { color: var(--bright); }
 .night-rail .is-reached { color: var(--body); }
-.night-rail .is-reached b { opacity: 1; }
-.night-rail .is-failed b { color: #dc7d92; }
+.night-rail .is-reached::before { transform: none; }
+.night-rail .is-reached .rail-gap { opacity: 1; }
+/* RAIVAN's turn: the four gaps close, one after another. */
+.night-rail.is-closed li::after { transform: none; transition-delay: calc(0.35s + var(--i) * 0.28s); }
+.night-rail.is-closed .rail-gap { opacity: 0; transition-delay: calc(0.35s + var(--i) * 0.28s); }
+.night-rail.is-closed .rail-after { opacity: 1; transition-delay: calc(0.6s + var(--i) * 0.28s); }
 
 /* Independence: daylight. The only paper page on the site. */
 .independence {
@@ -1359,12 +1367,19 @@ h3 {
 
 /* Short laptop screens: keep the whole sheet and scene in view. */
 @media (min-width: 1024px) and (max-height: 740px) {
+  .night-end-line { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .sheet { padding: 22px 28px; }
   .sheet-title { margin-top: 16px; }
   .sheet dl { margin-top: 14px; }
   .sheet dl > div { padding: 8px 0; font-size: 0.8125rem; line-height: 1.4; }
   .night.is-live .night-copy { padding-block: 96px 20px; }
   .night.is-live .night-time { font-size: clamp(5rem, 21vh, 9rem); }
+}
+
+/* Short phones: a shallower photograph keeps the window clear of the clock. */
+@media (max-width: 767px) and (max-height: 740px) {
+  .night.is-live .night-stage .night-image { height: 46svh; }
+  .night.is-live .night-stage .night-image img { object-position: 58% 62%; }
 }
 
 /* Engage: three models over one year */
@@ -1508,7 +1523,7 @@ h3 {
   .state-list { margin-top: 6px; font-size: 0.75rem; }
 
   .consultation-button { min-width: 0; width: 100%; }
-  .night.is-live .night-scroll { height: 400vh; }
+  .night.is-live .night-scroll { height: 520vh; }
   .night.is-live .night-copy { padding-block: 92px 24px; }
   .night.is-live .night-time { font-size: 29vw; }
   .night.is-live .night-rail { gap: 10px; }
