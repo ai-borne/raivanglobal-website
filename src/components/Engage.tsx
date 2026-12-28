@@ -1,7 +1,34 @@
 import { engage as c } from "../extended";
 import { Reveal } from "./UI";
 
-/** The three engagement models and what an annual partnership adds. */
+// Each model drawn over one year. Positions are months from the start.
+const at = (month: number) => ({ left: `${(month / 12) * 100}%` });
+
+function Assessment() {
+  return (
+    <span className="yr-block" style={{ left: 0, width: `${(1.1 / 12) * 100}%` }}>
+      <em>Assessment</em>
+    </span>
+  );
+}
+
+const lines = [
+  <>
+    <Assessment />
+    <span className="yr-point" style={at(4.1)}><em>Follow-up review</em></span>
+  </>,
+  <>
+    <Assessment />
+    <span className="yr-thread" style={at(1.1)} />
+    <span className="yr-point" style={at(6)}><em>Re-audit</em></span>
+    <span className="yr-point is-end" style={at(12)}><em>Re-audit</em></span>
+  </>,
+  <>
+    <Assessment />
+    <span className="yr-solid" style={at(1.1)}><em>Day-to-day oversight</em></span>
+  </>,
+];
+
 export default function Engage() {
   return (
     <section id="engage" className="engage" aria-labelledby="engage-heading">
@@ -9,33 +36,28 @@ export default function Engage() {
         <h2 id="engage-heading">{c.title}</h2>
         <p className="lede">{c.body}</p>
       </Reveal>
-      <Reveal className="shell">
-        <ol className="item-grid item-grid-3 models">
+      <div className="shell">
+        <ol className="models">
           {c.models.map((m, i) => (
-            <li key={m.name}>
-              <span className="item-index">{String(i + 1).padStart(2, "0")}</span>
+            <Reveal as="li" key={m.name}>
               <h3>{m.name}</h3>
-              <p>{m.text}</p>
-            </li>
+              <div className="model-text">
+                <p>{m.text}</p>
+                <p>{m.detail}</p>
+              </div>
+              <div className="year" aria-hidden="true">
+                {lines[i]}
+              </div>
+            </Reveal>
           ))}
         </ol>
-        <div className="partnership">
-          <h3 className="partnership-title">{c.partnershipTitle}</h3>
-          <ul className="partnership-list">
-            {c.partnership.map((p) => (
-              <li key={p.name}>
-                <span className="partnership-name">{p.name}</span>
-                <span>{p.text}</span>
-              </li>
-            ))}
-            <li className="incident">
-              <span className="incident-value">{c.incident.value}</span>
-              <span>{c.incident.text}</span>
-            </li>
-          </ul>
+        <div className="year-scale" aria-hidden="true">
+          <span>Start</span>
+          <span>6 months</span>
+          <span>12 months</span>
         </div>
         <p className="section-note">{c.note}</p>
-      </Reveal>
+      </div>
     </section>
   );
 }

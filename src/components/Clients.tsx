@@ -1,5 +1,5 @@
 import { copy, images } from "../content";
-import type { OpenDialog } from "../content";
+import { questions } from "../extended";
 import { Reveal, TextLink } from "./UI";
 
 const alts = {
@@ -7,26 +7,37 @@ const alts = {
   enterprise: "The interior of a large industrial manufacturing facility",
 };
 
-export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
+/** Who RAIVAN advises, each with the questions worth asking tonight. */
+export default function Clients() {
   return (
     <section id="clients" className="clients" aria-labelledby="clients-heading">
       <Reveal className="shell clients-heading">
         <h2 id="clients-heading">{copy.clients.title}</h2>
       </Reveal>
-      <div className="shell client-pair">
-        {(["private", "enterprise"] as const).map((kind) => (
-          <Reveal as="article" key={kind} className="client-card">
-            <figure className="client-image">
-              <img src={images[kind]} alt={alts[kind]} width="1122" height="1402" loading="lazy" decoding="async" />
-            </figure>
-            <div className="client-text">
-              <h3>{copy.clients[kind].title}</h3>
+      {(["private", "enterprise"] as const).map((kind) => (
+        <article key={kind} className={`shell client client-${kind}`} aria-labelledby={`client-${kind}`}>
+          <figure className="client-image">
+            <img src={images[kind]} alt={alts[kind]} width="1122" height="1402" loading="lazy" decoding="async" />
+          </figure>
+          <div className="client-text">
+            <Reveal>
+              <h3 id={`client-${kind}`}>{copy.clients[kind].title}</h3>
               <p>{copy.clients[kind].body}</p>
-              <TextLink onClick={() => openDialog(kind)}>{copy.clients[kind].action}</TextLink>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+            </Reveal>
+            <ul className="client-questions">
+              {questions[kind].map((q) => (
+                <Reveal as="li" key={q}>
+                  {q}
+                </Reveal>
+              ))}
+            </ul>
+            <TextLink href="#contact">{copy.clients[kind].action}</TextLink>
+          </div>
+        </article>
+      ))}
+      <Reveal className="shell">
+        <p className="clients-close">{questions.close}</p>
+      </Reveal>
     </section>
   );
 }

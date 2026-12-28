@@ -5,6 +5,12 @@ import filmSmallWebm from "../assets/film/hero-film-720.webm";
 import filmPoster from "../assets/film/hero-poster.jpg";
 import shoulder from "../assets/firm-shoulder.jpg";
 import shoulderSmall from "../assets/firm-shoulder-small.jpg";
+import planning from "../assets/raivan-planning-v5.jpg";
+import planningSmall from "../assets/raivan-planning-v5-small.jpg";
+import nightDark from "../assets/night-dark.webp";
+import nightDarkSmall from "../assets/night-dark-small.webp";
+import nightLit from "../assets/night-lit.webp";
+import nightLitSmall from "../assets/night-lit-small.webp";
 import privateImage from "../assets/private.webp";
 import enterpriseImage from "../assets/enterprise.webp";
 
@@ -20,11 +26,11 @@ export const copy = {
     body: "Your security may involve many people, systems and providers. RAIVAN brings the independent expertise to assess how effectively they work together, identify what may be overlooked and guide what needs to change.",
   },
   methodology: {
-    number: "4,174",
-    caption: "Audit task entries across six stages of security assurance.",
+    number: "4,181",
+    caption: "Audit checks across six stages of security assurance.",
     body: "A structured framework for identifying risks, evaluating security effectiveness and assessing operational readiness.",
     action: "Explore our methodology",
-    note: "Applicable assessments are selected for each engagement. The framework includes cross-filed task entries.",
+    note: "Applicable assessments are selected for each engagement. The framework includes cross-filed checks.",
   },
   clients: {
     title:
@@ -60,6 +66,10 @@ export const copy = {
 export const images = {
   private: privateImage,
   enterprise: enterpriseImage,
+  planning: { src: planning, small: planningSmall },
+  // One house at night, before and after a light comes on (graded from raivan-architecture-v5).
+  nightDark: { src: nightDark, small: nightDarkSmall },
+  nightLit: { src: nightLit, small: nightLitSmall },
   shoulder: { src: shoulder, small: shoulderSmall, width: 1122, height: 1402 },
 } as const;
 
@@ -87,6 +97,5 @@ export const stages = [
     description: "Verify effectiveness and review improvements.",
   },
 ] as const;
-export type DialogKind =
-  "methodology" | "private" | "enterprise" | "contact" | "privacy";
+export type DialogKind = "methodology" | "privacy";
 export type OpenDialog = (kind: DialogKind) => void;

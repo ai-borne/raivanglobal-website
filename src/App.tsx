@@ -9,7 +9,7 @@ import Firm from "./components/Firm";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Independence from "./components/Independence";
-import Situations from "./components/Situations";
+import Night from "./components/Night";
 import Verify from "./components/Verify";
 import Receive from "./components/Receive";
 import Engage from "./components/Engage";
@@ -19,8 +19,13 @@ export default function App() {
   useEffect(() => {
     // The initial hash can resolve before React has mounted the section.
     const hash = window.location.hash.slice(1);
-    if (hash)
-      document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
+    if (!hash) return;
+    // Two frames: the scroll-driven sections take their full height on mount.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        document.getElementById(hash)?.scrollIntoView({ behavior: "instant" }),
+      ),
+    );
   }, []);
   return (
     <>
@@ -32,12 +37,12 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Approach />
+        <Night />
         <Independence />
-        <Situations />
+        <Clients />
         <Verify />
         <Methodology openDialog={setDialog} />
         <Receive />
-        <Clients openDialog={setDialog} />
         <Engage />
         <Firm />
         <Contact openDialog={setDialog} />
@@ -46,7 +51,6 @@ export default function App() {
       <DetailDialog
         kind={dialog}
         onClose={() => setDialog(null)}
-        openDialog={setDialog}
       />
     </>
   );

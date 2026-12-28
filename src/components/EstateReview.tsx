@@ -165,6 +165,7 @@ export default function EstateReview() {
       stage.current.style.setProperty("--x", `${(x * 100).toFixed(2)}%`);
       stage.current.style.setProperty("--tr", Math.min(1, Math.max(0, (0.97 - x) / 0.08)).toFixed(2));
       stage.current.style.setProperty("--tl", Math.min(1, Math.max(0, (x - 0.12) / 0.1)).toFixed(2));
+      stage.current.style.setProperty("--n", String(x));
       setReviewed(eased > 0.5);
     };
     const onScroll = () => {
@@ -195,6 +196,7 @@ export default function EstateReview() {
   );
 
   return (
+    <>
     <div ref={outer} className={`review-scroll ${static_ ? "is-static" : ""}`}>
       <div ref={stage} className={`review-stage shell ${reviewed ? "is-reviewed" : ""}`}>
         <figure
@@ -219,7 +221,12 @@ export default function EstateReview() {
                 <Review />
               </svg>
               {findings.map((f) => (
-                <span key={f.n} className={`finding ${f.flip ? "is-flipped" : ""}`} style={pct(f.x, f.y)}>
+                <span
+                  key={f.n}
+                  className={`finding ${f.flip ? "is-flipped" : ""}`}
+                  // Each label waits until the divider has cleared its whole width.
+                  style={{ ...pct(f.x, f.y), ["--from" as string]: f.flip ? 0.4 : 0.5 }}
+                >
                   <b>{f.n}</b>
                   <span>{f.label}</span>
                 </span>
@@ -266,9 +273,22 @@ export default function EstateReview() {
               ))}
             </ol>
           </div>
-          <p className="review-caption">Complementary responsibilities. One shared interest: yours.</p>
+          <p className="review-caption">We don’t replace your providers. We make sure they work.</p>
         </div>
       </div>
-    </div>
+      </div>
+      {/* Phones: the findings follow the photograph, where there is room to read them. */}
+      <ol className="finding-list findings-below shell">
+        {findings.map((f) => (
+          <li key={f.n}>
+            <b>{f.n}</b>
+            <span>
+              {f.label}
+              <small>{f.note}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

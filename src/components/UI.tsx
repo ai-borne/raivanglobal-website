@@ -53,10 +53,10 @@ export function TextLink({
   );
 }
 
-export function ConsultationButton({ onClick }: { onClick: () => void }) {
+export function ConsultationButton({ busy = false, label }: { busy?: boolean; label: string }) {
   return (
-    <button type="button" className="consultation-button" onClick={onClick}>
-      <span>Request a private consultation</span>
+    <button type="submit" className="consultation-button" disabled={busy}>
+      <span>{label}</span>
       <ArrowUpRightIcon size={18} weight="light" aria-hidden="true" />
     </button>
   );
@@ -95,7 +95,7 @@ export function Reveal({
 }: {
   children: ReactNode;
   className?: string;
-  as?: "div" | "section" | "article" | "figure";
+  as?: "div" | "section" | "article" | "figure" | "li";
 }) {
   const [ref, visible] = useReveal<HTMLDivElement>(0.15);
   return (

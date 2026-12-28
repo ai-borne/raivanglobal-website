@@ -1,17 +1,27 @@
 import { copy, images } from "../content";
-import { firmRoles } from "../extended";
+import { firmPartners } from "../extended";
 import { Reveal } from "./UI";
 
 export default function Firm() {
   return (
     <section id="firm" className="firm" aria-labelledby="firm-heading">
       <div className="shell firm-grid">
-        <Reveal as="figure" className="firm-image">
+        <Reveal className="firm-images">
           <img
-            src={images.shoulder.src}
-            srcSet={`${images.shoulder.small} 800w, ${images.shoulder.src} ${images.shoulder.width}w`}
-            sizes="(max-width: 1023px) 100vw, 40vw"
-            alt="The Special Forces shoulder title on a dark field uniform, in low light"
+            className="firm-main"
+            src={images.planning.src}
+            srcSet={`${images.planning.small} 800w, ${images.planning.src} 1254w`}
+            sizes="(max-width: 1023px) 100vw, 44vw"
+            alt="A hand resting on an architectural floor plan"
+            width={1254}
+            height={1254}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className="firm-detail"
+            src={images.shoulder.small}
+            alt="A Special Forces shoulder title"
             width={images.shoulder.width}
             height={images.shoulder.height}
             loading="lazy"
@@ -27,16 +37,8 @@ export default function Firm() {
             {copy.firm.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
+            <p className="firm-partners">{firmPartners}</p>
           </div>
-          <ul className="roles">
-            {firmRoles.roles.map((r) => (
-              <li key={r.name}>
-                <span className="role-name">{r.name}</span>
-                <span>{r.text}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="roles-note">{firmRoles.partners}</p>
           <div className="confidentiality">
             <h3>{copy.firm.confidentiality}</h3>
             <p>{copy.firm.note}</p>

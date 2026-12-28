@@ -159,3 +159,29 @@ Partners asked for more information, so the page can stand on its own when share
 Left in the decks: the loss calculation, the full perspective pages, fees, phone number and insurance-claim language.
 
 Before launch: partners approve the wording, then it joins BRIEF.md under the copy check. Reconcile 4,174 (site, private deck) with 4,181 (enterprise deck). Validate the Special Forces role descriptions with the operational team.
+
+## V4.13: the page as one story
+
+The deck-derived sections (V4.12) repeated one layout: heading, intro, numbered grid. They are now one argument, and each section has its own form.
+
+1. Night (`Night.tsx`): a scroll-driven clock over one house. The camera and alarm work, the response does not, a light comes on. An illustrative scenario, labelled as such.
+2. Independence: the only paper-coloured page. Everyone answers for a part; no one for the whole.
+3. Clients: each photograph holds beside five questions. Replaces the Situations tabs and the advisory dialogs.
+4. Verify: what you can see, against what is verified.
+5. Methodology: 113 × 37 = 4,181 marks, one of them critical. The six stages remain in the dialog.
+6. Receive: one invented finding that fills in from report, to plan, to retest.
+7. Engage: three models drawn over one year.
+8. Firm: the planning photograph leads; the shoulder title is a small detail. The four roles are gone, so "Special Forces" is said once, in the approved copy.
+9. Contact: a working form.
+
+Counts settled by the client: 4,181 checks and 184 subcategories. BRIEF.md and the copy check were updated, including "Audit checks" for "Audit task entries".
+
+### Enquiry form
+
+`api/enquiry.js` is a Vercel function that emails each request through Resend and stores nothing. Set in Vercel, Project Settings, Environment Variables, then redeploy:
+
+- `RESEND_API_KEY`
+- `ENQUIRY_TO`: receiving inbox, or several separated by commas
+- `ENQUIRY_FROM`: for example `RAIVAN website <enquiries@your-domain>`, after verifying the domain in Resend. Without it only the Resend account owner's address can receive.
+
+Until these are set the form tells the visitor that it did not send.

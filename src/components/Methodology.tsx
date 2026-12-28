@@ -1,10 +1,14 @@
-import { copy, stages } from "../content";
+import { copy } from "../content";
 import { depth } from "../extended";
 import type { OpenDialog } from "../content";
 import { Reveal, TextLink, useReveal } from "./UI";
 
+// 113 × 37 = 4,181: one mark for every check in the framework.
+const COLS = 113;
+const ROWS = 37;
+
 export default function Methodology({ openDialog }: { openDialog: OpenDialog }) {
-  const [ref, visible] = useReveal<HTMLDivElement>(0.3);
+  const [ref, visible] = useReveal<HTMLDivElement>(0.35);
   return (
     <section id="methodology" className="methodology" aria-labelledby="methodology-heading">
       <div className="shell">
@@ -20,54 +24,29 @@ export default function Methodology({ openDialog }: { openDialog: OpenDialog }) 
           </div>
         </Reveal>
 
-        {/* The six stages as one sequence: a line that runs through them in order. */}
-        <div ref={ref} className={`method-track ${visible ? "is-live" : ""}`}>
-          <ol className="track-stages" aria-label="Six stages of security assurance">
-            {stages.map((stage, i) => (
-              <li key={stage.name} style={{ ["--i" as string]: i }}>
-                <span className="track-node" aria-hidden="true" />
-                <span className="stage-index">{String(i + 1).padStart(2, "0")}</span>
-                <span className="stage-name">{stage.name}</span>
-                <span className="stage-text">{stage.description}</span>
-              </li>
-            ))}
-          </ol>
+        <div ref={ref} className={`field ${visible ? "is-live" : ""}`}>
+          <div className="field-marks" aria-hidden="true">
+            <svg viewBox={`0 0 ${COLS} ${ROWS}`}>
+              <defs>
+                <pattern id="mark" width="1" height="1" patternUnits="userSpaceOnUse">
+                  <circle cx="0.5" cy="0.5" r="0.17" />
+                </pattern>
+              </defs>
+              <rect width={COLS} height={ROWS} fill="url(#mark)" />
+            </svg>
+            <span className="field-weak" />
+          </div>
+          <p className="field-line">{depth.weakness}</p>
         </div>
-        <p className="method-note">{copy.methodology.note}</p>
 
-        <Reveal className="method-depth">
-          <dl className="depth-stats">
-            {depth.stats.map((s) => (
-              <div key={s.label}>
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
+        <div className="method-foot">
+          <ul>
+            {depth.facts.map((f) => (
+              <li key={f}>{f}</li>
             ))}
-          </dl>
-          <p className="depth-coverage">{depth.coverage}</p>
-        </Reveal>
-
-        <Reveal className="method-close">
-          <div className="weakness">
-            <p className="weakness-line">{depth.weakness}</p>
-            <p className="weakness-how">{depth.how}</p>
-          </div>
-          <div className="timing">
-            <h3>{depth.timingTitle}</h3>
-            <dl>
-              {depth.timing.map((t) => (
-                <div key={t.scope}>
-                  <dt>{t.scope}</dt>
-                  <dd>
-                    <span>{t.onSite}</span>
-                    <span>{t.briefing}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="timing-note">{depth.timingNote}</p>
-          </div>
-        </Reveal>
+          </ul>
+          <p className="method-note">{copy.methodology.note}</p>
+        </div>
       </div>
     </section>
   );

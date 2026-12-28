@@ -29,15 +29,15 @@ We advise individuals, families and enterprises on security strategy, oversee th
 Your security may involve many people, systems and providers. RAIVAN brings the independent expertise to assess how effectively they work together, identify what may be overlooked and guide what needs to change.
 
 ### Methodology — compact visual statement
-**4,174**
+**4,181**
 
-Audit task entries across six stages of security assurance.
+Audit checks across six stages of security assurance.
 
 A structured framework for identifying risks, evaluating security effectiveness and assessing operational readiness.
 
 *Explore our methodology*
 
-Applicable assessments are selected for each engagement. The framework includes cross-filed task entries.
+Applicable assessments are selected for each engagement. The framework includes cross-filed checks.
 
 ### 03 / Who we advise
 **For those who have too much at stake to leave their security unverified.**
@@ -75,4 +75,4 @@ Every security environment is different. We begin by understanding yours.
 Footer: RAIVAN GLOBAL — Independent Security Advisory & Assurance
 
 ## Before publication
-The framework count is 4,174 task entries (including cross-filed entries), not unique vulnerabilities, tests or checks performed for every client. Validate the count, leadership credentials, confidentiality commitments and controlled exercise scope with the operational team. No guarantee of real-world threat performance. Concept imagery and insignia are illustrative, not actual clients, personnel or official credentials. The prototype consultation is a demo, not a live enquiry system. Treat technical stack, design execution and further page development as open creative decisions; begin with the homepage.
+The framework count is 4,181 task entries (including cross-filed entries), not unique vulnerabilities, tests or checks performed for every client. Validate the count, leadership credentials, confidentiality commitments and controlled exercise scope with the operational team. No guarantee of real-world threat performance. Concept imagery and insignia are illustrative, not actual clients, personnel or official credentials. The prototype consultation is a demo, not a live enquiry system. Treat technical stack, design execution and further page development as open creative decisions; begin with the homepage.
