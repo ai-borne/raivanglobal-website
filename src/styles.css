@@ -269,14 +269,19 @@ h4 {
   width: 122px;
   height: auto;
 }
-.header-contact {
+.header-nav {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+  white-space: nowrap;
+}
+.header-link {
   position: relative;
   font-size: 0.8125rem;
   color: var(--paper);
   padding-block: 8px;
   transition: color 0.25s;
 }
-.header-contact::after {
+.header-link::after {
   content: "";
   position: absolute;
   left: 0;
@@ -288,10 +293,10 @@ h4 {
   transform-origin: left;
   transition: transform 0.5s var(--ease);
 }
-.header-contact:hover {
+.header-link:hover {
   color: var(--bright);
 }
-.header-contact:hover::after {
+.header-link:hover::after {
   transform: scaleX(1);
 }
 

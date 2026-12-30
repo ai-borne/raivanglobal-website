@@ -145,6 +145,12 @@ export const engage = {
 export const firmPartners =
   "Qualified specialist partners support technical work outside our core expertise.";
 
+export const header = {
+  contact: "Contact",
+  signIn: "Sign in",
+  signInUrl: "https://audit.raivanglobal.com/auth/signin",
+} as const;
+
 export const enquiry = {
   name: "Your name",
   contact: "Email or phone",

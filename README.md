@@ -11,6 +11,20 @@ npm run dev
 
 `npm run build` checks TypeScript and builds `dist/`. `npm run preview` serves the production bundle. The supplied HTML remains in `reference.html`, outside the production bundle.
 
+`npm test` runs the tests; `npm run test:build` checks the finished files after a build.
+
+## Going live
+
+Every push to `main` is tested and built by GitHub Actions. If that passes, the finished files go to the `published` branch, and https://raivanglobal.com picks them up within a few minutes. If anything fails, the live site stays as it is. Never edit `published` by hand.
+
+The live server only accepts and allows:
+
+- plain files, up to 100 MB in total, none with a name starting with a dot
+- scripts, styles, fonts, images and video that are files in this repo: no inline `<script>` or `<style>`, and nothing loaded from another site
+- no pages under addresses of the audit site, such as `/auth`, `/report`, `/privacy` or `/terms`
+
+The contact form posts to `/api/enquiry`, which the server provides. This repo is public: never put keys, passwords or email addresses in it.
+
 ## Redesign V4
 
 See [docs/REDESIGN_V4.md](docs/REDESIGN_V4.md); screenshots in `docs/qa/redesign-v4/`. Rebuild the hero film with `scripts/build-hero-film.sh` (needs ffmpeg).
