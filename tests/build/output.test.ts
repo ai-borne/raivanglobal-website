@@ -4,7 +4,6 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
 import { copy } from "../../src/content";
-import { header } from "../../src/extended";
 
 const files = readdirSync("dist", { recursive: true, withFileTypes: true }).map((entry) =>
   path.join(entry.parentPath, entry.name),
@@ -13,7 +12,7 @@ const html = readFileSync("dist/index.html", "utf8");
 
 it("contains the page text before any JavaScript runs", () => {
   expect(html).toContain(copy.approach.body);
-  expect(html).toContain(header.signInUrl);
+  expect(html).not.toContain("/auth/signin");
 });
 
 // The live server only runs scripts and styles that are files of this site, so

@@ -147,8 +147,6 @@ export const firmPartners =
 
 export const header = {
   contact: "Contact",
-  signIn: "Sign in",
-  signInUrl: "https://audit.raivanglobal.com/auth/signin",
 } as const;
 
 export const enquiry = {
