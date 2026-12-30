@@ -18,9 +18,6 @@ export default function Header() {
           <a href="#contact" className="header-link">
             {header.contact}
           </a>
-          <a href={header.signInUrl} className="header-link">
-            {header.signIn}
-          </a>
         </nav>
       </div>
     </header>

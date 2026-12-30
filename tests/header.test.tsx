@@ -5,10 +5,10 @@ import Header from "../src/components/Header";
 
 afterEach(cleanup);
 
-it("opens the audit app's sign-in page from the header", () => {
+it("offers no sign-in: that happens only on the audit site", () => {
   render(<Header />);
-  const link = screen.getByRole("link", { name: "Sign in" });
-  expect(link.getAttribute("href")).toBe("https://audit.raivanglobal.com/auth/signin");
+  expect(screen.queryByRole("link", { name: /sign.?in/i })).toBeNull();
+  expect(screen.getAllByRole("link").map((l) => l.getAttribute("href")).join(" ")).not.toContain("audit.");
 });
 
 it("keeps the Contact link", () => {
@@ -20,9 +20,9 @@ it("is reached with the Tab key, in reading order", async () => {
   render(<Header />);
   const user = userEvent.setup();
   const names: (string | null)[] = [];
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < 2; i += 1) {
     await user.tab();
     names.push(document.activeElement!.getAttribute("aria-label") ?? document.activeElement!.textContent);
   }
-  expect(names).toEqual(["RAIVAN Global — home", "Contact", "Sign in"]);
+  expect(names).toEqual(["RAIVAN Global — home", "Contact"]);
 });
