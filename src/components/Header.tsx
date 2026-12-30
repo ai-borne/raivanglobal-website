@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { header } from "../extended";
 import { Brand } from "./UI";
 
 export default function Header() {
@@ -13,9 +14,14 @@ export default function Header() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="shell header-inner">
         <Brand />
-        <a href="#contact" className="header-contact">
-          Contact
-        </a>
+        <nav aria-label="Header navigation" className="header-nav">
+          <a href="#contact" className="header-link">
+            {header.contact}
+          </a>
+          <a href={header.signInUrl} className="header-link">
+            {header.signIn}
+          </a>
+        </nav>
       </div>
     </header>
   );

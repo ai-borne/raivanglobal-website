@@ -1,0 +1,81 @@
+# Tests and builds the site. On main, and only if that passes, puts the finished
+# static files on the `published` branch, which the live server reads (no key
+# needed: this repo is public). Never edit that branch by hand.
+name: Test, build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+env:
+  PUBLISH_BRANCH: published
+
+jobs:
+  # Runs this repo's code and its packages, so it may only read.
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build # includes the approved-copy check
+      - run: npm run test:build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  # May write to this repo, so it runs none of its code: it only copies files.
+  publish:
+    name: Publish
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # One at a time; if several wait, only the newest runs.
+    concurrency: publish-site
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+      - name: Replace the published branch
+        working-directory: site
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          test -s index.html
+          git init --quiet --initial-branch="$PUBLISH_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config "http.$GITHUB_SERVER_URL/.extraheader" \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git add --all
+          # Unchanged site (a docs-only push): leave the live version alone.
+          if git fetch --quiet --depth 1 origin "$PUBLISH_BRANCH" \
+            && git diff --cached --quiet FETCH_HEAD; then
+            echo "The site did not change; nothing to publish."
+            exit 0
+          fi
+          # Always a single commit, so old videos and images do not pile up.
+          git commit --quiet --message "Site built from $GITHUB_SHA"
+          git push --quiet --force origin "HEAD:refs/heads/$PUBLISH_BRANCH"
